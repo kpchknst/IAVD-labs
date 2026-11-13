@@ -1,0 +1,9 @@
+﻿Unnamed: 0.1,Unnamed: 0,ftp://ftp.swpc.noaa.gov/pub/lists/particle/,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Unnamed: 7,Unnamed: 8,Unnamed: 9,Unnamed: 10,Unnamed: 11,Unnamed: 12,Unnamed: 13,Unnamed: 14,Unnamed: 15,Unnamed: 16,Unnamed: 17,Unnamed: 18,Unnamed: 19,Unnamed: 20,Unnamed: 21,Unnamed: 22,Unnamed: 23,Unnamed: 24,Unnamed: 25,http://umtof.umd.edu/pm/crn/,Unnamed: 27,Unnamed: 28,Unnamed: 29,Unnamed: 30,Unnamed: 31
+0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1,,:Data_list: 20170901_Gs_part_5m.txt,,,,,,,,,,,,,,,,,,,,,,,,,SOHO CELIAS Proton Monitor,,,,,
+2,,:Created: 2017 Sep 02 0011 UTC,,,,,,,,,,,,,,,,,,,,,,,,,Solar Wind Parameters for Carrington Rotation ...,,,,,
+3,,"# Prepared by the U.S. Dept. of Commerce, NOAA...",,,,,,,,,,,,,,,,,,,,,,,,,Proton speed [km/sec],,,,,
+4,,# Please send comments and suggestions to SWPC...,,,,,,,,,,,,,,,,,,,,,,,,,Proton density [protons per cubic centimeter],,,,,
+5,,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6,,# Label: P > 1 = Particles at >1 Mev,,,,,,,,,,,,,,,,,,,,,,,,,"Measurement time (Year, Month, Day of Month, D...",,,,,
+7,,# Label: P > 5 = Particles at >5 Mev,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

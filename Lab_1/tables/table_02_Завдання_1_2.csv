@@ -1,0 +1,31 @@
+﻿Unnamed: 0,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+0,,ftp://ftp.swpc.noaa.gov/pub/lists/particle/,,,,,,,,,,,,,,,,,,,,,,,,,http://umtof.umd.edu/pm/crn/,,,,,
+1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2,,:Data_list: 20170901_Gs_part_5m.txt,,,,,,,,,,,,,,,,,,,,,,,,,SOHO CELIAS Proton Monitor,,,,,
+3,,:Created: 2017 Sep 02 0011 UTC,,,,,,,,,,,,,,,,,,,,,,,,,Solar Wind Parameters for Carrington Rotation ...,,,,,
+4,,"# Prepared by the U.S. Dept. of Commerce, NOAA...",,,,,,,,,,,,,,,,,,,,,,,,,Proton speed [km/sec],,,,,
+5,,# Please send comments and suggestions to SWPC...,,,,,,,,,,,,,,,,,,,,,,,,,Proton density [protons per cubic centimeter],,,,,
+6,,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7,,# Label: P > 1 = Particles at >1 Mev,,,,,,,,,,,,,,,,,,,,,,,,,"Measurement time (Year, Month, Day of Month, D...",,,,,
+8,,# Label: P > 5 = Particles at >5 Mev,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,,# Label: P >10 = Particles at >10 Mev,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10,,# Label: P >30 = Particles at >30 Mev,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11,,# Label: P >50 = Particles at >50 Mev,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12,,# Label: P>100 = Particles at >100 Mev,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,,# Label: E>0.8 = Electrons at >0.8 Mev,,,,,,,,,,,,,,,ftp://ftp.swpc.noaa.gov/pub/indices/old_indice...,,,,,,,,,,,,,,,
+14,,# Label: E>2.0 = Electrons at >2.0 Mev,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15,,# Label: E>4.0 = Electrons at >4.0 Mev,,,,,,,,,,,,,,,Product: Daily Solar Data quar_DSD.txt,,,,,,,,,,,,,,,
+16,,# Units: Particles = Protons/cm2-s-sr,,,,,,,,,,,,,,,:Issued: 0825 UT 04 Oct 2017,,,,,,,,,,,,,,,
+17,,# Units: Electrons = Electrons/cm2-s-sr,,,,,,,,,,,,,,,#,,,,,,,,,,,,,,,
+18,,# Source: GOES-15,,,,,,,,,,,,,,,"# Prepared by the U.S. Dept. of Commerce, NOA...",,,,,,,,,,,,,,,
+19,,# Location: W135,,,,,,,,,,,,,,,# Please send comments and suggestions to SWP...,,,,,,,,,,,,,,,
+20,,# Missing data: -1.00e+05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22,,5-minute GOES-15 Solar Particle and Electron ...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23,,,,,,Modified,Seconds,,,,,,,,,,Quarterly Daily Solar Data,,,,,,,,,,,,,,,
+24,,# UT,C D,ate,Time,Julian,of the,,,,,,,,,,,,,,,,,,,,,,,,,
+25,,# YR,MO,DA,HHMM,Day,Day,P > 1,P > 5,P >10,P >30,P >50,P>100,E>0.8,E>2.0,,,,,,,,,,,,,,,,,
+26,,2017,8,28,0,57993,0,12,0.26,0.18,0.114,0.104,0.0793,23600,1180,,,Month,Date,Radio Flux 10.7,,,,,,,# YR,MO,DA,HH,SPEED,DENSITY
+27,,2017,8,28,5,57993,300,19.4,0.69,0.314,0.112,0.0612,0.0251,23100,1160,,2017,8,28,82,,,,,0.0,0.0,17,8,28,0,285,3
+28,,2017,8,28,10,57993,600,8.48,0.168,0.13,0.0717,0.0614,0.0304,22200,1090,,2017,8,29,84,,,,,1.0,1.0,17,8,28,1,305,3.4
+29,,2017,8,28,15,57993,900,15.4,0.566,0.198,0.0926,0.0568,0.0251,20400,997,,2017,8,30,87,,,,,2.0,2.0,17,8,28,2,309,1.7

@@ -1,0 +1,18 @@
+﻿,Unnamed: 0,i,j,"відстань, м",назва i,тип i,назва j,тип j
+0,0,7,8,6.2,Літературний музей Уласа Самчука,tourism=museum,Музей бурштину,tourism=museum
+1,1,12,13,12.4,Євро-Арт,tourism=gallery,Євро-Арт,tourism=gallery
+2,2,18,28,13.4,VW T4 (уламки),historic=memorial,Гармата,historic=memorial
+3,3,18,27,14.5,VW T4 (уламки),historic=memorial,ГАЗ-АА,historic=memorial
+4,4,27,28,16.1,ГАЗ-АА,historic=memorial,Гармата,historic=memorial
+5,5,22,23,16.9,ІСУ-152,historic=vehicle,Б-4,historic=cannon
+6,6,4,5,24.3,Тарасу Шевченку,historic=memorial,Таємничі підземелля Рівного,historic=archaeological_site
+7,7,8,25,38.5,Музей бурштину,tourism=museum,Будинок Басі Каган,historic=building
+8,8,19,20,40.8,ІС-2,historic=tank,ІС-3,historic=tank
+9,9,7,25,44.7,Літературний музей Уласа Самчука,tourism=museum,Будинок Басі Каган,historic=building
+10,10,19,21,47.9,ІС-2,historic=tank,ІС-3,historic=tank
+11,11,19,22,49.0,ІС-2,historic=tank,ІСУ-152,historic=vehicle
+12,12,6,18,52.1,Краєзнавчий музей,tourism=museum,VW T4 (уламки),historic=memorial
+13,13,20,22,52.2,ІС-3,historic=tank,ІСУ-152,historic=vehicle
+14,14,11,19,53.7,Меморіал Слави,historic=monument,ІС-2,historic=tank
+15,15,19,23,59.1,ІС-2,historic=tank,Б-4,historic=cannon
+16,16,11,20,59.7,Меморіал Слави,historic=monument,ІС-3,historic=tank

@@ -5,3 +5,17 @@ matplotlib
 scipy
 openpyxl
 pulp<4
+statsmodels
+scikit-learn
+shap
+jinja2
+geopandas
+osmnx
+networkx
+shapely
+pyarrow
+h3
+folium
+mapclassify
+xyzservices
+requests

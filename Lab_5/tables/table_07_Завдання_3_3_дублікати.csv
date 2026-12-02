@@ -1,0 +1,5 @@
+﻿,Unnamed: 0,i,j,"відстань, м",назва i,тип i,назва j,тип j
+0,0,7,8,6.2,Літературний музей Уласа Самчука,tourism=museum,Музей бурштину,tourism=museum
+1,1,4,5,24.3,Тарасу Шевченку,historic=memorial,Таємничі підземелля Рівного,historic=archaeological_site
+2,2,8,20,38.5,Музей бурштину,tourism=museum,Будинок Басі Каган,historic=building
+3,3,7,20,44.7,Літературний музей Уласа Самчука,tourism=museum,Будинок Басі Каган,historic=building

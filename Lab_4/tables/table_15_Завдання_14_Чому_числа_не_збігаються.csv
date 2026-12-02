@@ -1,0 +1,5 @@
+﻿,Unnamed: 0,Orange,відтворення в Python,формула Orange,Частина 1 (класичне означення),класична формула,збіг до 3-го знака
+0,RMSE,7.848,7.848,sqrt(Σe² / n),7.848,sqrt(Σe² / n),True
+1,MAE,2.3024,2.3024,median |e|,5.2813,mean |e|,True
+2,MAPE,0.0421,0.0421,mean|e| / mean|y|,4.0238,mean |e / y| · 100 %,True
+3,POCID,75.0,75.0,100 · mean[ Δy·Δŷ > 0 ] по склеєному вектору,,— (у scikit-learn немає),True

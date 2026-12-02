@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_44698ba431247ac85d360aa57c3f5d0b {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_44698ba431247ac85d360aa57c3f5d0b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_44698ba431247ac85d360aa57c3f5d0b = L.map(
+                "map_44698ba431247ac85d360aa57c3f5d0b",
+                {
+                    center: [50.619434049999995, 26.252355448906567],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5517d65b9cc3bca2616b711789b476bc = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ | \u0414\u0430\u043d\u0456 \u00a9 OpenStreetMap contributors, ODbL",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5517d65b9cc3bca2616b711789b476bc.addTo(map_44698ba431247ac85d360aa57c3f5d0b);
+        
+    
+            var feature_group_141dc2abc7b9142a5a65983a3316c24b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_4fde3697e89dfe0a2856f37926d268b3 = L.polyline(
+                [[50.62771, 26.2400638], [50.6277206, 26.2401993], [50.6277265, 26.2402921], [50.6277436, 26.2404928], [50.6277536, 26.2405933], [50.627771, 26.2407588], [50.627694, 26.2409301], [50.6276619, 26.2410016], [50.6275035, 26.2413539], [50.6273827, 26.2415235], [50.6273283, 26.2416718], [50.6273166, 26.2417113], [50.6270885, 26.2422922], [50.6265817, 26.2435482], [50.6262112, 26.2444334], [50.6261795, 26.2444459], [50.6261217, 26.2445841], [50.6260573, 26.244708], [50.6260638, 26.2447787], [50.6253583, 26.2464629], [50.6253303, 26.2465454], [50.6252609, 26.2466942], [50.6248821, 26.2476021], [50.6242854, 26.2490462], [50.6239425, 26.2498863], [50.6238929, 26.2499938], [50.6237274, 26.2498593], [50.6235441, 26.249707], [50.6234274, 26.2496109], [50.6230763, 26.2493118], [50.6230763, 26.2493118], [50.6230763, 26.2493118], [50.6226436, 26.2489526], [50.622573, 26.2488938], [50.6223408, 26.2487183], [50.6222253, 26.2486196], [50.6221615, 26.2485628], [50.621758, 26.2481411], [50.621758, 26.2481411], [50.621189, 26.2478749], [50.6211667, 26.247884], [50.6206796, 26.2483079], [50.6203673, 26.2483671], [50.6203673, 26.2483671], [50.62007, 26.2483305], [50.6197367, 26.2482847], [50.6197155, 26.2484385], [50.619601, 26.2492683], [50.6195593, 26.2496734], [50.6195438, 26.249884], [50.6194685, 26.2504538], [50.6194654, 26.2505137], [50.6195444, 26.250605], [50.619398, 26.2517168], [50.6193533, 26.2520972], [50.6193417, 26.252204], [50.6191826, 26.2525558], [50.6191398, 26.2528785], [50.6190544, 26.2535261], [50.6188152, 26.255313], [50.6184767, 26.2578311], [50.6184719, 26.257899], [50.6184591, 26.2579848], [50.6184408, 26.2583287], [50.6184408, 26.2583287], [50.6183044, 26.2593119], [50.6182118, 26.2592811], [50.6181938, 26.2594159], [50.6178222, 26.2621971], [50.6175334, 26.2643724], [50.6175049, 26.2645974], [50.617472, 26.2648758], [50.6174633, 26.2649474], [50.617316, 26.2661634], [50.6171946, 26.2670831], [50.6171861, 26.2671544], [50.6170432, 26.2683673], [50.6170276, 26.2685149], [50.6169648, 26.2692544], [50.6167529, 26.2715672], [50.6167407, 26.2717062], [50.6167301, 26.2718251], [50.616577, 26.2735006], [50.6164585, 26.2734809], [50.6163925, 26.2735462], [50.6163486, 26.2737773], [50.615919, 26.2739583], [50.6157761, 26.2740221], [50.6148214, 26.2744559], [50.6147355, 26.2744935], [50.6137618, 26.2749184], [50.6131767, 26.2751823], [50.6129238, 26.2752933], [50.6125457, 26.2754545], [50.6123995, 26.2755182], [50.6121758, 26.2756165], [50.6117254, 26.2758101], [50.6115362, 26.2761604], [50.6113341, 26.2766188], [50.6112847, 26.2771321], [50.6111565, 26.2772118], [50.6110805, 26.2780013], [50.6109683, 26.2790709], [50.6109658, 26.2790986], [50.6109576, 26.2791876], [50.6108873, 26.2799536], [50.6106773, 26.2799028], [50.610669, 26.280004], [50.6104965, 26.2799607], [50.6104965, 26.2799607], [50.610669, 26.280004], [50.6106773, 26.2799028], [50.6108873, 26.2799536], [50.6109576, 26.2791876], [50.6109658, 26.2790986], [50.6109683, 26.2790709], [50.6110805, 26.2780013], [50.6111565, 26.2772118], [50.6112847, 26.2771321], [50.6113341, 26.2766188], [50.6115362, 26.2761604], [50.6117254, 26.2758101], [50.6117006, 26.2756322], [50.6115677, 26.2753563], [50.6117573, 26.2735519], [50.6119442, 26.2716527], [50.6119746, 26.2713356], [50.6120364, 26.2706439], [50.6123317, 26.2675226], [50.6123415, 26.2674268], [50.6123512, 26.2673231], [50.6123858, 26.2669498], [50.6124737, 26.266001], [50.6125442, 26.2652399], [50.6126265, 26.2642993], [50.612694, 26.2636232], [50.6127151, 26.2634297], [50.6130492, 26.2635162], [50.6130665, 26.2633668], [50.613872, 26.2635409], [50.6139072, 26.2634099], [50.6139752, 26.2632414], [50.6146376, 26.2617798], [50.6151327, 26.2611721], [50.6151653, 26.2611682], [50.6152563, 26.260247], [50.6153389, 26.2594379], [50.6153758, 26.2593598], [50.6154504, 26.2593905], [50.6155114, 26.2590972], [50.6158588, 26.2578554], [50.6161862, 26.2571337], [50.6162776, 26.2569322], [50.6164875, 26.2564519], [50.6165895, 26.2559652], [50.616813, 26.2560018], [50.616813, 26.2560018], [50.616813, 26.2560018], [50.6166691, 26.2555481], [50.6166406, 26.2553579], [50.6166007, 26.2550408], [50.6164322, 26.2539874], [50.6163391, 26.2536933], [50.6162805, 26.253681], [50.6162403, 26.2536253], [50.6158806, 26.2527886], [50.6157887, 26.2525669], [50.6155786, 26.2520242], [50.6157132, 26.2503956], [50.615812, 26.2498382], [50.6158722, 26.2479831], [50.6158419, 26.2480087], [50.6156976, 26.2476141], [50.6156139, 26.2476858], [50.6156139, 26.2476858], [50.6156976, 26.2476141], [50.6157338, 26.2475807], [50.615774, 26.2475397], [50.6158814, 26.2474311], [50.6159516, 26.2473623], [50.616501, 26.2474985], [50.6170262, 26.2475783], [50.6172268, 26.2476088], [50.6176337, 26.247672], [50.6178388, 26.247683], [50.6180233, 26.247718], [50.6183064, 26.2477612], [50.6184382, 26.2477803], [50.6184694, 26.2475354], [50.6185199, 26.2473458], [50.6186351, 26.2473641], [50.6186677, 26.2469458], [50.6188794, 26.2465972], [50.6195061, 26.245951], [50.6195734, 26.2451428], [50.619603, 26.2451473], [50.6198288, 26.2451862], [50.619869, 26.2451563], [50.6198815, 26.2450198], [50.6199755, 26.2437008], [50.6198883, 26.2437816], [50.6198883, 26.2437816], [50.6199755, 26.2437008], [50.6207548, 26.2439366], [50.6218179, 26.2444508], [50.6219983, 26.2440706], [50.6220474, 26.2441268], [50.6224923, 26.243177], [50.6225376, 26.2430866], [50.6225891, 26.242963], [50.6226005, 26.2429303], [50.6230267, 26.2416022], [50.6230917, 26.2414721], [50.6231267, 26.241366], [50.623518, 26.24049], [50.6253139, 26.2402149], [50.6253416, 26.240225], [50.6257856, 26.2404113], [50.6258692, 26.2402845], [50.6259645, 26.2401282], [50.6272793, 26.2400872], [50.6277206, 26.2401993], [50.62771, 26.2400638]],
+                {"bubblingMouseEvents": true, "color": "#C62828", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#C62828", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_141dc2abc7b9142a5a65983a3316c24b);
+        
+    
+            poly_line_4fde3697e89dfe0a2856f37926d268b3.bindTooltip(
+                `<div>
+                     по ребрах графа — 8.75 км
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_141dc2abc7b9142a5a65983a3316c24b.addTo(map_44698ba431247ac85d360aa57c3f5d0b);
+        
+    
+            var feature_group_c9c70d39951ed363b01c1bead54fa128 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_af90e014c53190e6ff734ea4b6019e0f = L.polyline(
+                [[50.627698550000005, 26.23991117957093], [50.6230324, 26.2489604], [50.6229897, 26.2489046], [50.6219871, 26.2480868], [50.6202521, 26.2481894], [50.6185933, 26.2583278], [50.6104645, 26.2799033], [50.616749, 26.2558316], [50.6167938, 26.2561675], [50.6154167, 26.247839958401322], [50.6197974, 26.2437874], [50.627698550000005, 26.23991117957093]],
+                {"bubblingMouseEvents": true, "color": "#1565C0", "dashArray": "8 6", "dashOffset": null, "fill": false, "fillColor": "#1565C0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c9c70d39951ed363b01c1bead54fa128);
+        
+    
+            poly_line_af90e014c53190e6ff734ea4b6019e0f.bindTooltip(
+                `<div>
+                     прямі відрізки — 7.63 км
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c9c70d39951ed363b01c1bead54fa128.addTo(map_44698ba431247ac85d360aa57c3f5d0b);
+        
+    
+            var feature_group_3bb6bb383824ff507aaec9c0fd85240f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_acb4f84f564f68c120e6f673e9cdea35 = L.polyline(
+                [[50.62771, 26.2400638], [50.6277206, 26.2401993], [50.6283261, 26.2400359], [50.6282341, 26.2398091], [50.6281145, 26.2385768], [50.6280239, 26.2352676], [50.6279972, 26.2351841], [50.6281166, 26.2351544], [50.6280556, 26.2347836], [50.6280556, 26.2347836], [50.6272034, 26.2351426], [50.6268707, 26.2352647], [50.6256027, 26.2354063], [50.6252973, 26.2354632], [50.6241582, 26.2356758], [50.6238447, 26.2357268], [50.622855, 26.2359174], [50.6222292, 26.2356577], [50.6221392, 26.2356004], [50.6216748, 26.2351849], [50.6213026, 26.2348615], [50.6207737, 26.2346374], [50.6206223, 26.234624], [50.6205892, 26.2347744], [50.6205219, 26.2347614], [50.6204545, 26.234747], [50.6203837, 26.2353589], [50.6202147, 26.2357584], [50.6188318, 26.2353482], [50.6184887, 26.2351707], [50.6168762, 26.2344066], [50.6163304, 26.2341179], [50.6146223, 26.2331736], [50.6140906, 26.2329404], [50.6139541, 26.2334408], [50.6135646, 26.2331865], [50.6096635, 26.2326011], [50.6080702, 26.2332993], [50.6064475, 26.2332665], [50.6038761, 26.2335198], [50.6033064, 26.2335323], [50.6015527, 26.2337233], [50.6014413, 26.233756], [50.6011579, 26.2341871], [50.5994676, 26.2373613], [50.59684, 26.2355867], [50.5953519, 26.2346995], [50.5949233, 26.2350092], [50.5945681, 26.2351417], [50.5939884, 26.2362095], [50.594105, 26.2364969], [50.5943275, 26.2360643], [50.5943275, 26.2360643], [50.594105, 26.2364969], [50.5940674, 26.236958], [50.5950462, 26.2373474], [50.5950335, 26.2374564], [50.5943543, 26.2378952], [50.5943543, 26.2378952], [50.5950335, 26.2374564], [50.5950462, 26.2373474], [50.595494, 26.2371934], [50.5974543, 26.2374335], [50.5977664, 26.2396895], [50.597988, 26.2412715], [50.598544, 26.2450499], [50.5987528, 26.2452128], [50.6008906, 26.2465384], [50.6027089, 26.2491235], [50.6029179, 26.2504434], [50.6031659, 26.2509803], [50.6041686, 26.2513025], [50.6043437, 26.2512351], [50.6052114, 26.2550477], [50.6052697, 26.255054], [50.6053278, 26.2550423], [50.6055056, 26.255092], [50.6062351, 26.25565], [50.6069346, 26.2565066], [50.6078346, 26.2578463], [50.6079882, 26.2578566], [50.6080167, 26.2578669], [50.6080736, 26.2578743], [50.6085388, 26.257924], [50.6086632, 26.2579079], [50.6098011, 26.2577903], [50.610869, 26.2576939], [50.610929, 26.2576869], [50.6109401, 26.2578817], [50.6109556, 26.2581293], [50.6111723, 26.2583787], [50.6111723, 26.2583787], [50.6110734, 26.2586124], [50.6106005, 26.2597296], [50.6097497, 26.2617395], [50.6096872, 26.2618027], [50.6096528, 26.2617647], [50.6095899, 26.2616968], [50.6095899, 26.2616968], [50.6096528, 26.2617647], [50.6096872, 26.2618027], [50.6097497, 26.2617395], [50.6097998, 26.2617989], [50.6098514, 26.2618601], [50.609886, 26.2617775], [50.6103411, 26.262273], [50.6109173, 26.2629006], [50.6109591, 26.2629376], [50.6109963, 26.2629702], [50.6110391, 26.2630075], [50.6118996, 26.2633264], [50.6118627, 26.2637955], [50.6118147, 26.2644484], [50.6115839, 26.2654059], [50.6115201, 26.2660261], [50.6114952, 26.2663079], [50.6114496, 26.2668241], [50.6114271, 26.2671189], [50.6114196, 26.2672086], [50.6113521, 26.2671918], [50.6113446, 26.267275], [50.6112759, 26.2679259], [50.61123, 26.268398], [50.6111848, 26.2688634], [50.6110872, 26.2698585], [50.6109933, 26.2708148], [50.6109868, 26.2708806], [50.610977, 26.2709774], [50.61089, 26.2718599], [50.610791, 26.2728818], [50.6107027, 26.273865], [50.6106059, 26.2748919], [50.610515, 26.275877], [50.6105027, 26.2760054], [50.6105532, 26.2760159], [50.6105395, 26.2761567], [50.6104119, 26.2770595], [50.6103031, 26.2783038], [50.6102784, 26.2785861], [50.6102474, 26.2789064], [50.6102975, 26.2789168], [50.6103611, 26.278931], [50.6103699, 26.2789603], [50.6105364, 26.2795153], [50.6105057, 26.2798574], [50.6104965, 26.2799607], [50.6104965, 26.2799607], [50.610669, 26.280004], [50.6106773, 26.2799028], [50.6108873, 26.2799536], [50.6108233, 26.2806518], [50.6109385, 26.2806788], [50.610878, 26.2812696], [50.6106287, 26.2837024], [50.6115398, 26.2841131], [50.6125626, 26.2843775], [50.6125035, 26.284826], [50.6124539, 26.2852733], [50.6124414, 26.285388], [50.6123871, 26.2859493], [50.6128898, 26.2868895], [50.6140297, 26.2871679], [50.6139608, 26.2879322], [50.6142483, 26.2896006], [50.614332, 26.2899161], [50.6144808, 26.2902], [50.6143674, 26.291435], [50.6148172, 26.2915202], [50.6149151, 26.2915372], [50.6148667, 26.2920421], [50.6147506, 26.2933563], [50.6147042, 26.293871], [50.6145126, 26.2959777], [50.6143441, 26.297936], [50.6137475, 26.3044314], [50.6135991, 26.3061097], [50.6134805, 26.3074075], [50.6133874, 26.308427], [50.6131981, 26.3104607], [50.6131556, 26.31096], [50.6131198, 26.31138], [50.6130457, 26.3121749], [50.6154093, 26.3129049], [50.6154093, 26.3129049], [50.6130457, 26.3121749], [50.6131198, 26.31138], [50.6131556, 26.31096], [50.6131981, 26.3104607], [50.6133874, 26.308427], [50.6134805, 26.3074075], [50.6135991, 26.3061097], [50.6137475, 26.3044314], [50.6143441, 26.297936], [50.6144693, 26.2979708], [50.615384, 26.2982128], [50.6154983, 26.2981742], [50.6165454, 26.2954555], [50.6169551, 26.2953616], [50.6169947, 26.2952606], [50.6169947, 26.2952606], [50.6169551, 26.2953616], [50.6170284, 26.2956335], [50.6171129, 26.2958662], [50.6172618, 26.2962295], [50.6173618, 26.2962634], [50.6173618, 26.2962634], [50.617574, 26.295863], [50.617574, 26.295863], [50.6175738, 26.2956661], [50.6174784, 26.295271], [50.6175985, 26.2949779], [50.6172902, 26.2938933], [50.6173904, 26.2916066], [50.6175899, 26.2863538], [50.6176345, 26.2858983], [50.6176708, 26.2854569], [50.6176985, 26.2849441], [50.617785, 26.2833438], [50.6178247, 26.2825206], [50.6178679, 26.2816486], [50.617871, 26.2815846], [50.6178246, 26.281578], [50.617869, 26.2805281], [50.6178948, 26.2799475], [50.61791, 26.279563], [50.6179128, 26.2782693], [50.6179043, 26.276418], [50.6179054, 26.2749845], [50.6179055, 26.2748914], [50.6179037, 26.2747823], [50.6178989, 26.2740759], [50.6178919, 26.2736444], [50.617877, 26.2735117], [50.6204236, 26.2726483], [50.6217889, 26.2723015], [50.6220788, 26.2722302], [50.6223199, 26.2721809], [50.6223199, 26.2721809], [50.6220788, 26.2722302], [50.6217889, 26.2723015], [50.6217354, 26.2720195], [50.6216455, 26.2715456], [50.6215088, 26.2708741], [50.6214479, 26.2704962], [50.6215752, 26.2687768], [50.6210671, 26.2687004], [50.6211895, 26.266688], [50.6209477, 26.2666367], [50.6201428, 26.2657455], [50.6192773, 26.2641655], [50.6192258, 26.264032], [50.6191751, 26.2639512], [50.6190656, 26.2637259], [50.6187051, 26.2627965], [50.6183476, 26.2621307], [50.6183968, 26.2617927], [50.6184413, 26.2614492], [50.6180521, 26.2613103], [50.6181666, 26.2604016], [50.6183044, 26.2593119], [50.6184408, 26.2583287], [50.6184408, 26.2583287], [50.6184591, 26.2579848], [50.618382, 26.2579896], [50.6182713, 26.2579505], [50.6182731, 26.2579363], [50.6182849, 26.2578445], [50.6181817, 26.2577351], [50.6181098, 26.257639], [50.6175978, 26.2569249], [50.6171985, 26.2563549], [50.617178, 26.2563257], [50.6171488, 26.2562851], [50.6169738, 26.2560282], [50.616813, 26.2560018], [50.616813, 26.2560018], [50.616813, 26.2560018], [50.6166691, 26.2555481], [50.6166406, 26.2553579], [50.6166007, 26.2550408], [50.6164322, 26.2539874], [50.6163391, 26.2536933], [50.616367, 26.2536632], [50.6163237, 26.253604], [50.616279, 26.2535427], [50.616279, 26.2535427], [50.6163237, 26.253604], [50.6168643, 26.2527544], [50.617294, 26.2523745], [50.6174287, 26.2523077], [50.6176502, 26.2522605], [50.6183247, 26.2521704], [50.6184537, 26.2521568], [50.6188847, 26.2521744], [50.6191617, 26.2521187], [50.6193533, 26.2520972], [50.6201838, 26.2523627], [50.6204103, 26.2524407], [50.620481, 26.2524631], [50.6213391, 26.252775], [50.6220858, 26.2530465], [50.6222625, 26.2531127], [50.6223874, 26.2527516], [50.6226148, 26.2528198], [50.6228233, 26.2525794], [50.623069, 26.2526762], [50.6231849, 26.2525638], [50.623632, 26.2527963], [50.623632, 26.2527963], [50.6231849, 26.2525638], [50.623069, 26.2526762], [50.6228233, 26.2525794], [50.6227754, 26.2522293], [50.6227361, 26.2522853], [50.6224181, 26.2521912], [50.6223412, 26.2522601], [50.6216062, 26.2520075], [50.6215004, 26.2519685], [50.6211766, 26.2518517], [50.6209958, 26.2517857], [50.6208501, 26.2514519], [50.620498, 26.2513315], [50.620193, 26.2512226], [50.620143, 26.2510267], [50.6198111, 26.2509067], [50.6198111, 26.2509067], [50.6195444, 26.250605], [50.6194654, 26.2505137], [50.6193705, 26.2504865], [50.6192958, 26.2504712], [50.6185539, 26.2503227], [50.6185833, 26.2499564], [50.6189905, 26.2500314], [50.6189905, 26.2500314], [50.6185833, 26.2499564], [50.6185539, 26.2503227], [50.6182922, 26.2502803], [50.6176083, 26.2501641], [50.6176083, 26.2501641], [50.6176973, 26.2490877], [50.6175759, 26.2485158], [50.617599, 26.248187], [50.6176109, 26.2480231], [50.6176174, 26.2479328], [50.6176337, 26.247672], [50.6175476, 26.2470204], [50.6173416, 26.2469866], [50.6173416, 26.2469866], [50.616401, 26.2467786], [50.6159516, 26.2473623], [50.6158814, 26.2474311], [50.615774, 26.2475397], [50.6157338, 26.2475807], [50.6156976, 26.2476141], [50.6156139, 26.2476858], [50.6156139, 26.2476858], [50.6156976, 26.2476141], [50.6157338, 26.2475807], [50.6149283, 26.2453526], [50.6149144, 26.2452698], [50.6147781, 26.2448832], [50.6147781, 26.2448832], [50.6149144, 26.2452698], [50.6160592, 26.2442015], [50.6170528, 26.2441476], [50.6177975, 26.244185], [50.6183341, 26.2442075], [50.6183352, 26.2442541], [50.6190596, 26.244276], [50.6196372, 26.2442935], [50.6195734, 26.2451428], [50.619603, 26.2451473], [50.6198288, 26.2451862], [50.619869, 26.2451563], [50.6198815, 26.2450198], [50.6199755, 26.2437008], [50.6198883, 26.2437816], [50.6198883, 26.2437816], [50.6199755, 26.2437008], [50.6198815, 26.2450198], [50.619869, 26.2451563], [50.6198288, 26.2451862], [50.6197514, 26.2465456], [50.6197456, 26.2466159], [50.6196748, 26.2474182], [50.6196138, 26.2479546], [50.6194095, 26.2483036], [50.6194095, 26.2483036], [50.6194704, 26.2485575], [50.6194507, 26.2487347], [50.6195146, 26.2487528], [50.6195597, 26.2483926], [50.6196345, 26.2484141], [50.6196535, 26.2482727], [50.6197367, 26.2482847], [50.62007, 26.2483305], [50.6203673, 26.2483671], [50.6203673, 26.2483671], [50.6206796, 26.2483079], [50.6211667, 26.247884], [50.621189, 26.2478749], [50.621758, 26.2481411], [50.621758, 26.2481411], [50.6221615, 26.2485628], [50.6222253, 26.2486196], [50.6223408, 26.2487183], [50.622573, 26.2488938], [50.6226436, 26.2489526], [50.6230763, 26.2493118], [50.6230763, 26.2493118], [50.6230763, 26.2493118], [50.6230763, 26.2493118], [50.6234274, 26.2496109], [50.6235441, 26.249707], [50.6237274, 26.2498593], [50.6238929, 26.2499938], [50.6239425, 26.2498863], [50.6242854, 26.2490462], [50.6248821, 26.2476021], [50.6252609, 26.2466942], [50.6253303, 26.2465454], [50.6253583, 26.2464629], [50.6260638, 26.2447787], [50.6260573, 26.244708], [50.6261217, 26.2445841], [50.6261795, 26.2444459], [50.6262112, 26.2444334], [50.6265817, 26.2435482], [50.6270885, 26.2422922], [50.6273166, 26.2417113], [50.6268286, 26.241133], [50.6268775, 26.2409993], [50.6265593, 26.2406773], [50.6265593, 26.2406773], [50.6277436, 26.2404928], [50.6277265, 26.2402921], [50.6277206, 26.2401993], [50.62771, 26.2400638]],
+                {"bubblingMouseEvents": true, "color": "#6A1B9A", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#6A1B9A", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3bb6bb383824ff507aaec9c0fd85240f);
+        
+    
+            var feature_group_0990af5e72b57c8095b3f3146ecee299 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_da62cb5c74f40f89a90bb26ef9530f5e = L.marker(
+                [50.627698550000005, 26.23991117957093],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_64c1db52bed99e31adc02b871b6f7e91 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#2E7D32;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e\u0412\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_da62cb5c74f40f89a90bb26ef9530f5e.bindTooltip(
+                `<div>
+                     В. СТАРТ: Залізничний вокзал Рівне
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_da62cb5c74f40f89a90bb26ef9530f5e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_da62cb5c74f40f89a90bb26ef9530f5e.setIcon(div_icon_64c1db52bed99e31adc02b871b6f7e91);
+            
+    
+            var marker_293499244c84f010619e13038e5746e1 = L.marker(
+                [50.6230324, 26.2489604],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_2be629a9a52980a27620d521fe82b840 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e1\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_293499244c84f010619e13038e5746e1.bindTooltip(
+                `<div>
+                     1. Музей бурштину
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_293499244c84f010619e13038e5746e1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_293499244c84f010619e13038e5746e1.setIcon(div_icon_2be629a9a52980a27620d521fe82b840);
+            
+    
+            var marker_6442bf707a54d9baa8b3a5da2b0f80f8 = L.marker(
+                [50.6229897, 26.2489046],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_8e730b56aa1fd78d7328b242ebe637d9 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e2\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_6442bf707a54d9baa8b3a5da2b0f80f8.bindTooltip(
+                `<div>
+                     2. Літературний музей Уласа Самчука
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6442bf707a54d9baa8b3a5da2b0f80f8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6442bf707a54d9baa8b3a5da2b0f80f8.setIcon(div_icon_8e730b56aa1fd78d7328b242ebe637d9);
+            
+    
+            var marker_4819fee68193aec6745cf69f22237e78 = L.marker(
+                [50.6219871, 26.2480868],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_544e28da8b4499d4ef22dd556faa7f4b = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e3\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_4819fee68193aec6745cf69f22237e78.bindTooltip(
+                `<div>
+                     3. Жертвам Чорнобильскої катастрофи
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4819fee68193aec6745cf69f22237e78.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4819fee68193aec6745cf69f22237e78.setIcon(div_icon_544e28da8b4499d4ef22dd556faa7f4b);
+            
+    
+            var marker_0d58c5d4150d8ada5e72530c1420ca61 = L.marker(
+                [50.6202521, 26.2481894],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_3e701e5ca4cef5a3399d0336e570818f = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e4\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_0d58c5d4150d8ada5e72530c1420ca61.bindTooltip(
+                `<div>
+                     4. Симону Петлюрі
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0d58c5d4150d8ada5e72530c1420ca61.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0d58c5d4150d8ada5e72530c1420ca61.setIcon(div_icon_3e701e5ca4cef5a3399d0336e570818f);
+            
+    
+            var marker_01f5559f8c9546ad9ea264fe176d9f4c = L.marker(
+                [50.6185933, 26.2583278],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_d0576849ce0815f9bd6f92c9d3a8b051 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e5\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_01f5559f8c9546ad9ea264fe176d9f4c.bindTooltip(
+                `<div>
+                     5. Климу Савуру
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_01f5559f8c9546ad9ea264fe176d9f4c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_01f5559f8c9546ad9ea264fe176d9f4c.setIcon(div_icon_d0576849ce0815f9bd6f92c9d3a8b051);
+            
+    
+            var marker_3b2cd8cfa75c5f7c536ea18d91302882 = L.marker(
+                [50.6104645, 26.2799033],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_d9a8d0a349aa843c649ae52b2a7b75a1 = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e6\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_3b2cd8cfa75c5f7c536ea18d91302882.bindTooltip(
+                `<div>
+                     6. Загиблим у війні 1941-1945 рр.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3b2cd8cfa75c5f7c536ea18d91302882.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3b2cd8cfa75c5f7c536ea18d91302882.setIcon(div_icon_d9a8d0a349aa843c649ae52b2a7b75a1);
+            
+    
+            var marker_8e183f204813b4427d211448bd1b0f94 = L.marker(
+                [50.616749, 26.2558316],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_278a7d98c233564e48a9004df2d3db7b = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e7\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_8e183f204813b4427d211448bd1b0f94.bindTooltip(
+                `<div>
+                     7. Таємничі підземелля Рівного
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8e183f204813b4427d211448bd1b0f94.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8e183f204813b4427d211448bd1b0f94.setIcon(div_icon_278a7d98c233564e48a9004df2d3db7b);
+            
+    
+            var marker_93a215d4198c6152ef0bb10d423be0b6 = L.marker(
+                [50.6167938, 26.2561675],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_f27128d5fe78b08abe13e38b2edf14ae = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e8\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_93a215d4198c6152ef0bb10d423be0b6.bindTooltip(
+                `<div>
+                     8. Тарасу Шевченку
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_93a215d4198c6152ef0bb10d423be0b6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_93a215d4198c6152ef0bb10d423be0b6.setIcon(div_icon_f27128d5fe78b08abe13e38b2edf14ae);
+            
+    
+            var marker_6b038eae6a101f61aeab179769c75ebe = L.marker(
+                [50.6154167, 26.247839958401322],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_d2ab4508c820db2e2b17d99c2aa7388b = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e9\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_6b038eae6a101f61aeab179769c75ebe.bindTooltip(
+                `<div>
+                     9. Краєзнавчий музей
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6b038eae6a101f61aeab179769c75ebe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6b038eae6a101f61aeab179769c75ebe.setIcon(div_icon_d2ab4508c820db2e2b17d99c2aa7388b);
+            
+    
+            var marker_ed37d975dec88efaa8edde75534260bf = L.marker(
+                [50.6197974, 26.2437874],
+                {
+}
+            ).addTo(feature_group_0990af5e72b57c8095b3f3146ecee299);
+        
+    
+            var div_icon_0b88d842e65d2d27351d106c4e4f264a = L.divIcon({
+  "html": "\u003cdiv style=\"background:#C62828;color:white;border-radius:50%;width:22px;height:22px;text-align:center;font:bold 12px/22px sans-serif;\"\u003e10\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_ed37d975dec88efaa8edde75534260bf.bindTooltip(
+                `<div>
+                     10. Марії Несвицькій (Рівненській)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ed37d975dec88efaa8edde75534260bf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ed37d975dec88efaa8edde75534260bf.setIcon(div_icon_0b88d842e65d2d27351d106c4e4f264a);
+            
+    
+            feature_group_0990af5e72b57c8095b3f3146ecee299.addTo(map_44698ba431247ac85d360aa57c3f5d0b);
+        
+    
+            var layer_control_819cbf55ac1f6d9c88984c4fe2b7afb4_layers = {
+                base_layers : {
+                    "\u043f\u0456\u0434\u043a\u043b\u0430\u0434\u043a\u0430 Esri.WorldGrayCanvas" : tile_layer_5517d65b9cc3bca2616b711789b476bc,
+                },
+                overlays :  {
+                    "\u043c\u0430\u0440\u0448\u0440\u0443\u0442 \u043f\u043e \u0440\u0435\u0431\u0440\u0430\u0445 \u0433\u0440\u0430\u0444\u0430 (8.75 \u043a\u043c)" : feature_group_141dc2abc7b9142a5a65983a3316c24b,
+                    "\u043f\u0440\u044f\u043c\u0456 \u0432\u0456\u0434\u0440\u0456\u0437\u043a\u0438 (7.63 \u043a\u043c)" : feature_group_c9c70d39951ed363b01c1bead54fa128,
+                    "\u0432\u0435\u043b\u0438\u043a\u0430 \u0437\u0430\u0434\u0430\u0447\u0430: 2-opt, 30 \u0442\u043e\u0447\u043e\u043a (23.9 \u043a\u043c)" : feature_group_3bb6bb383824ff507aaec9c0fd85240f,
+                    "\u0442\u043e\u0447\u043a\u0438 \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0443" : feature_group_0990af5e72b57c8095b3f3146ecee299,
+                },
+            };
+            let layer_control_819cbf55ac1f6d9c88984c4fe2b7afb4 = L.control.layers(
+                layer_control_819cbf55ac1f6d9c88984c4fe2b7afb4_layers.base_layers,
+                layer_control_819cbf55ac1f6d9c88984c4fe2b7afb4_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_44698ba431247ac85d360aa57c3f5d0b);
+
+        
+</script>
+</html>

@@ -19,3 +19,4 @@ folium
 mapclassify
 xyzservices
 requests
+mlxtend
